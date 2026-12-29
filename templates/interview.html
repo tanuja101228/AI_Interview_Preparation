@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>AI Interview Preparation</title>
+
+    <style>
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f2f5f9;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            width: 70%;
+            margin: 50px auto;
+            background-color: white;
+            padding: 35px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        .info {
+            text-align: center;
+            margin-bottom: 25px;
+            font-size: 16px;
+        }
+
+        .question-box {
+            background-color: #f7f9fc;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+
+        #progress {
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        #question {
+            font-size: 22px;
+            margin-top: 10px;
+        }
+
+        textarea {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 15px;
+            font-size: 16px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            resize: vertical;
+        }
+
+        textarea:focus {
+            outline: none;
+            border-color: #4a6cf7;
+        }
+
+        button {
+            display: block;
+            margin: 20px auto 0;
+            padding: 12px 30px;
+            font-size: 16px;
+            border: none;
+            border-radius: 8px;
+            background-color: #4a6cf7;
+            color: white;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #3451c7;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>AI Interview Preparation</h1>
+
+        <div class="info">
+
+            <p>
+                <strong>Role:</strong> {{ role }}
+                &nbsp;&nbsp; | &nbsp;&nbsp;
+                <strong>Difficulty:</strong> {{ difficulty }}
+            </p>
+
+        </div>
+
+        <div class="question-box">
+
+            <div id="progress">
+                Question 1 of 5
+            </div>
+
+            <h2 id="question">
+                Question 1
+            </h2>
+
+        </div>
+
+        <textarea
+            id="answer"
+            rows="8"
+            placeholder="Type your answer here..."
+        ></textarea>
+
+        <button onclick="nextQuestion()">
+            Next Question
+        </button>
+
+    </div>
+
+
+    <script>
+
+        const role = "{{ role }}";
+        const difficulty = "{{ difficulty }}";
+        const keywords = {
+    python: {
+        easy: [
+            ["python", "programming language"],
+            ["variable", "value"],
+            ["function", "def"],
+            ["list", "ordered", "mutable"],
+            ["tuple", "immutable"]
+        ],
+
+        medium: [
+            ["list", "tuple"],
+            ["dictionary", "key", "value"],
+            ["exception", "try", "except"],
+            ["comparison", "assignment"],
+            ["module", "import"]
+        ],
+
+        hard: [
+            ["object", "class", "inheritance"],
+            ["decorator", "function", "wrapper"],
+            ["shallow", "deep", "copy"],
+            ["generator", "yield"],
+            ["memory", "garbage collection"]
+        ]
+    }
+};
+       
+        const roleQuestions = {
+
+            python: {
+
+                easy: [
+                    "What is Python?",
+                    "What is a variable in Python?",
+                    "What is a function in Python?",
+                    "What is a list in Python?",
+                    "What is a tuple in Python?"
+                ],
+
+                medium: [
+                    "Explain the difference between a list and a tuple in Python.",
+                    "What are Python dictionaries?",
+                    "What is exception handling in Python?",
+                    "What is the difference between == and = in Python?",
+                    "What are Python modules?"
+                ],
+
+                hard: [
+                    "Explain object-oriented programming concepts in Python.",
+                    "What are decorators in Python and why are they used?",
+                    "Explain the difference between shallow copy and deep copy.",
+                    "What are generators in Python and how do they work?",
+                    "Explain Python memory management and garbage collection."
+                ]
+
+            },
+
+
+            data: {
+
+                easy: [
+                    "What is data?",
+                    "What is a database?",
+                    "What is SQL?",
+                    "What is a table?",
+                    "What is data analysis?"
+                ],
+
+                medium: [
+                    "What is data visualization?",
+                    "What is the difference between SQL and NoSQL?",
+                    "What is data cleaning?",
+                    "What is a primary key?",
+                    "What is a JOIN in SQL?"
+                ],
+
+                hard: [
+                    "Explain normalization in databases.",
+                    "What is the difference between INNER JOIN and LEFT JOIN?",
+                    "Explain indexing in databases.",
+                    "What are window functions in SQL?",
+                    "How would you handle missing values in a dataset?"
+                ]
+
+            },
+
+
+            software: {
+
+                easy: [
+                    "What is software?",
+                    "What is a programming language?",
+                    "What is debugging?",
+                    "What is software testing?",
+                    "What is an algorithm?"
+                ],
+
+                medium: [
+                    "What is object-oriented programming?",
+                    "What is the software development life cycle?",
+                    "What is version control?",
+                    "What is unit testing?",
+                    "What is an API?"
+                ],
+
+                hard: [
+                    "Explain the SOLID principles.",
+                    "What is the difference between process and thread?",
+                    "Explain design patterns in software development.",
+                    "What is software scalability?",
+                    "Explain microservices architecture."
+                ]
+
+            },
+
+
+            web: {
+
+                easy: [
+                    "What is HTML?",
+                    "What is CSS?",
+                    "What is JavaScript?",
+                    "What is a web page?",
+                    "What is a web server?"
+                ],
+
+                medium: [
+                    "What is the difference between frontend and backend?",
+                    "What is responsive web design?",
+                    "What is an API?",
+                    "What is the DOM?",
+                    "What is HTTP?"
+                ],
+
+                hard: [
+                    "Explain the difference between HTTP and HTTPS.",
+                    "What is REST API architecture?",
+                    "Explain CORS and why it is needed.",
+                    "What is web caching?",
+                    "Explain authentication and authorization in web applications."
+                ]
+
+            },
+
+
+            scientist: {
+
+                easy: [
+                    "What is Artificial Intelligence?",
+                    "What is Machine Learning?",
+                    "What is a dataset?",
+                    "What is classification?",
+                    "What is supervised learning?"
+                ],
+
+                medium: [
+                    "What is the difference between AI and Machine Learning?",
+                    "What is unsupervised learning?",
+                    "What is overfitting?",
+                    "What is train-test split?",
+                    "What is a confusion matrix?"
+                ],
+
+                hard: [
+                    "Explain the bias-variance tradeoff.",
+                    "What is gradient descent?",
+                    "Explain the difference between bagging and boosting.",
+                    "What is cross-validation and why is it used?",
+                    "Explain precision, recall, and F1-score."
+                ]
+
+            }
+
+        };
+
+
+        let questions = roleQuestions[role]?.[difficulty] || [
+
+            "Tell me about yourself.",
+            "What are your strengths?",
+            "What are your weaknesses?",
+            "Why should we hire you?",
+            "Where do you see yourself in five years?"
+
+        ];
+
+
+        let questionNumber = 0;
+
+        let score = 0;
+
+
+        document.getElementById("question").innerText =
+            questions[0];
+
+
+        function nextQuestion() {
+
+            const answer =
+                document.getElementById("answer").value;
+
+
+            if (answer.trim() === "") {
+
+                alert("Please enter your answer.");
+
+                return;
+
+            }
+
+              const userAnswer = answer.toLowerCase();
+
+              let matchedKeywords = 0;
+
+             const currentKeywords =
+                 keywords[role]?.[difficulty]?.[questionNumber] || [];
+
+            if (role === "python") {
+
+               for (let keyword of currentKeywords) {
+
+                 if (userAnswer.includes(keyword.toLowerCase())) {
+                    matchedKeywords++;
+                 }
+
+               }
+ 
+            }
+
+            if (matchedKeywords >= 2) {
+
+                score += 2;
+
+           }
+           else if (matchedKeywords >= 1) {
+
+               score += 1;
+
+          }
+                           questionNumber++;
+
+
+            if (questionNumber < questions.length) {
+
+                document.getElementById("progress").innerText =
+                    "Question " +
+                    (questionNumber + 1) +
+                    " of " +
+                    questions.length;
+
+
+                document.getElementById("question").innerText =
+                    questions[questionNumber];
+
+
+                document.getElementById("answer").value = "";
+
+            }
+
+            else {
+
+                window.location.href =
+                    "/result?score=" + score +
+                    "&role=" + role +
+                    "&difficulty=" + difficulty;
+
+            }
+
+        }
+
+    </script>
+
+</body>
+
+</html>

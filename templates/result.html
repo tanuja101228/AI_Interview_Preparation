@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Interview Result</title>
+
+    <style>
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f2f5f9;
+            margin: 0;
+            padding: 0;
+        }
+
+        .result-box {
+            width: 50%;
+            margin: 80px auto;
+            background-color: white;
+            padding: 40px;
+            text-align: center;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+        }
+
+        h1 {
+            margin-bottom: 25px;
+        }
+
+        .score {
+            font-size: 32px;
+            font-weight: bold;
+            margin: 20px 0;
+        }
+
+        .percentage {
+            font-size: 22px;
+            margin-bottom: 20px;
+        }
+
+        #feedback {
+            font-size: 18px;
+            margin: 25px 0;
+        }
+
+        .home-button {
+            display: inline-block;
+            padding: 12px 25px;
+            background-color: #4a6cf7;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+        }
+
+        .home-button:hover {
+            background-color: #3451c7;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <div class="result-box">
+
+        <h1>🎉 Interview Completed!</h1>
+
+        <p>Great job! You have completed all 5 interview questions.</p>
+
+         <div class="details">
+            <p><strong>Role:</strong> </p>
+               {% if role == "python" %}
+                   Python Developer
+               {% elif role == "data" %}
+                    Data Analyst
+               {% elif role == "software" %}
+                    Software Developer
+               {% elif role == "web" %}
+                  Web Developer
+               {% elif role == "scientist" %}
+                    Data Scientist
+               {% else %}
+                    {{ role }}
+               {% endif %}
+            <p><strong>Difficulty:</strong></p>
+               {{ difficulty|capitalize }}
+         </div>
+
+        <div class="score">
+            Score: {{ score }} / 10
+        </div>
+
+        <div class="percentage" id="percentage"></div>
+
+        <p id="feedback"></p>
+
+        <a href="/" class="home-button">
+            Start New Interview
+        </a>
+
+    </div>
+
+
+    <script>
+
+        const score = Number("{{ score }}");
+
+        const percentage = (score / 10) * 100;
+
+        document.getElementById("percentage").innerText =
+            "Percentage: " + percentage + "%";
+
+
+        if (score >= 8) {
+
+            document.getElementById("feedback").innerText =
+                "Excellent! You performed very well.";
+
+        }
+
+        else if (score >= 5) {
+
+            document.getElementById("feedback").innerText =
+                "Good job! Keep practicing to improve.";
+
+        }
+
+        else {
+
+            document.getElementById("feedback").innerText =
+                "Needs Improvement. Practice more interview questions.";
+
+        }
+
+    </script>
+
+</body>
+
+</html>
